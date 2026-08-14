@@ -9,7 +9,7 @@
     },
     "103": {
         "name": "Byreddy",
-        "grade": 100.0
+        "grade": 98.0
     },
     "105": {
         "name": "Abhi",
@@ -18,5 +18,9 @@
     "106": {
         "name": "Ganesh",
         "grade": 60.0
+    },
+    "102": {
+        "name": "Sai Narendra",
+        "grade": 100.0
     }
 }
