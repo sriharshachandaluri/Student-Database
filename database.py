@@ -366,67 +366,12 @@ def show_graph():
     bars = plt.bar(names, grades)
 
     plt.title("Student Grade Statistics")
+    plt.grid(axis="y", linestyle="-", alpha=0.7)
     plt.xlabel("Students")
     plt.ylabel("Grade")
     plt.ylim(0, 100)
 
-    plt.xticks(rotation=45)
-
-    # Display grade above each bar
-    for bar, grade in zip(bars, grades):
-        plt.text(
-            bar.get_x() + bar.get_width() / 2,
-            grade + 1,
-            f"{grade:.1f}",
-            ha="center"
-        )
-
-    plt.tight_layout()
-    plt.show()
-
-
-def show_distribution():
-    if not students_database:
-        messagebox.showinfo(
-            "Statistics",
-            "No student data available."
-        )
-        return
-
-    grades = [
-        student["grade"]
-        for student in students_database.values()
-    ]
-
-    ranges = [
-        "0-39",
-        "40-59",
-        "60-79",
-        "80-100"
-    ]
-
-    counts = [
-        sum(0 <= grade < 40 for grade in grades),
-        sum(40 <= grade < 60 for grade in grades),
-        sum(60 <= grade < 80 for grade in grades),
-        sum(80 <= grade <= 100 for grade in grades)
-    ]
-
-    plt.figure(figsize=(8, 6))
-
-    bars = plt.bar(ranges, counts)
-
-    plt.title("Grade Distribution")
-    plt.xlabel("Grade Range")
-    plt.ylabel("Number of Students")
-
-    for bar, count in zip(bars, counts):
-        plt.text(
-            bar.get_x() + bar.get_width() / 2,
-            count + 0.1,
-            str(count),
-            ha="center"
-        )
+    plt.xticks(rotation=45, ha="right")
 
     plt.tight_layout()
     plt.show()
@@ -547,7 +492,7 @@ passed_label.pack(side="left", expand=True, fill="x", padx=5)
 
 input_frame = tk.Frame(root)
 
-input_frame.pack(fill="x", padx=30, pady=20)
+input_frame.pack( padx=30, pady=20)
 
 
 tk.Label(
@@ -629,13 +574,6 @@ ttk.Button(
     text="Grade Graph",
     command=show_graph
 ).grid(row=0, column=5, padx=5)
-
-
-ttk.Button(
-    button_frame,
-    text="Distribution",
-    command=show_distribution
-).grid(row=0, column=6, padx=5)
 
 
 # =========================================================
